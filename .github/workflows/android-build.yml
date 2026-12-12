@@ -2,10 +2,15 @@ name: Build Android ARM64 APK (RISE OF NATIONS)
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+  statuses: write
 
 concurrency:
   group: android-apk-${{ github.ref }}
@@ -19,84 +24,116 @@ jobs:
 
     env:
       UNITY_VERSION: 6000.0.32f1
-      PROJECT_PATH: RiseOfNations
       OUTPUT_DIR: Build/Android
       APK_FILENAME: RiseOfNations-Android.apk
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          lfs: true
+
+      - name: Detect Unity Project Path
+        id: detect
+        run: |
+          if [ -f "RiseOfNations/ProjectSettings/ProjectVersion.txt" ]; then
+            echo "project_path=RiseOfNations" >> "$GITHUB_OUTPUT"
+            echo "Detected Unity project at: RiseOfNations"
+          elif [ -f "ProjectSettings/ProjectVersion.txt" ]; then
+            echo "project_path=." >> "$GITHUB_OUTPUT"
+            echo "Detected Unity project at repository root (.)"
+          else
+            echo "::error::Could not find Unity project (ProjectSettings/ProjectVersion.txt) in root or RiseOfNations/."
+            exit 1
+          fi
 
       - name: Validate Unity License Secrets
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         run: |
-          if [ -z "$UNITY_LICENSE" ] || [ -z "$UNITY_EMAIL" ] || [ -z "$UNITY_PASSWORD" ]; then
-            echo "::error::Missing required GitHub Secrets for Unity Editor build!"
+          HAS_PERSONAL="false"
+          HAS_PRO="false"
+          if [ -n "$UNITY_LICENSE" ]; then
+            HAS_PERSONAL="true"
+          fi
+          if [ -n "$UNITY_SERIAL" ] && [ -n "$UNITY_EMAIL" ] && [ -n "$UNITY_PASSWORD" ]; then
+            HAS_PRO="true"
+          fi
+          if [ "$HAS_PERSONAL" != "true" ] && [ "$HAS_PRO" != "true" ]; then
+            echo "::error::Missing Unity license GitHub Secrets!"
             echo "====================================================================="
-            echo "HƯỚNG DẪN CẤU HÌNH GITHUB SECRETS (Settings -> Secrets -> Actions):"
-            echo "  1. UNITY_LICENSE  : Toàn bộ nội dung file Unity_lic.ulf"
-            echo "  2. UNITY_EMAIL    : Email tài khoản Unity ID"
-            echo "  3. UNITY_PASSWORD : Mật khẩu tài khoản Unity ID"
+            echo "Cấu hình tại: Repository Settings -> Secrets and variables -> Actions"
+            echo "Cách 1 (Unity Personal miễn phí):"
+            echo "  - UNITY_LICENSE  : Toàn bộ nội dung file Unity_lic.ulf từ Unity Hub"
+            echo "  - UNITY_EMAIL    : Email Unity ID (khuyến nghị)"
+            echo "  - UNITY_PASSWORD : Mật khẩu Unity ID (khuyến nghị)"
+            echo "Cách 2 (Unity Pro / Student Serial):"
+            echo "  - UNITY_SERIAL, UNITY_EMAIL, UNITY_PASSWORD"
             echo "Xem hướng dẫn chi tiết tại RiseOfNations/Documentation/BUILD.md"
             echo "====================================================================="
             exit 1
           fi
-          echo "Unity license secrets verified."
-
-      - name: Set up JDK 17 for Android Gradle Build
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+          echo "Unity license secrets verified (personal=${HAS_PERSONAL}, pro=${HAS_PRO})."
 
       - name: Cache Unity Library
         uses: actions/cache@v4
         with:
-          path: ${{ env.PROJECT_PATH }}/Library
-          key: Library-Android-${{ env.UNITY_VERSION }}-${{ hashFiles('RiseOfNations/Packages/manifest.json', 'RiseOfNations/ProjectSettings/ProjectVersion.txt') }}
+          path: ${{ steps.detect.outputs.project_path }}/Library
+          key: Library-Android-${{ env.UNITY_VERSION }}-${{ hashFiles('**/Packages/manifest.json', '**/ProjectSettings/ProjectVersion.txt') }}
           restore-keys: |
             Library-Android-${{ env.UNITY_VERSION }}-
             Library-Android-
 
       - name: Run Unity EditMode Unit Tests
+        id: testRunner
         uses: game-ci/unity-test-runner@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           unityVersion: ${{ env.UNITY_VERSION }}
-          projectPath: ${{ env.PROJECT_PATH }}
+          projectPath: ${{ steps.detect.outputs.project_path }}
           testMode: editmode
           artifactsPath: Build/TestResults
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload EditMode Test Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Unity-EditMode-TestResults
+          path: Build/TestResults
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Build Android ARM64 APK with Unity 6 LTS
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           unityVersion: ${{ env.UNITY_VERSION }}
-          projectPath: ${{ env.PROJECT_PATH }}
+          projectPath: ${{ steps.detect.outputs.project_path }}
           targetPlatform: Android
           androidExportType: androidPackage
+          androidTargetSdkVersion: AndroidApiLevelAuto
           buildName: RiseOfNations-Android
           buildsPath: Build/RawAndroid
-          androidTargetSdkVersion: AndroidApiLevel34
-          customParameters: -buildTarget Android -stackTraceLogType Full
+          customParameters: -stackTraceLogType Full
 
       - name: Normalize APK Path & Verify Valid Output
         run: |
+          sudo chown -R "$(id -u):$(id -g)" Build || true
           mkdir -p "${{ env.OUTPUT_DIR }}"
           FOUND_APK=$(find Build/RawAndroid -type f -name "*.apk" | head -n 1)
           if [ -z "$FOUND_APK" ]; then
             echo "::error::APK file was not produced by Unity Builder!"
+            ls -laR Build/RawAndroid || true
             exit 1
           fi
           cp "$FOUND_APK" "${{ env.OUTPUT_DIR }}/${{ env.APK_FILENAME }}"

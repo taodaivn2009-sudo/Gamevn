@@ -129,7 +129,7 @@ namespace RiseOfNations.Tests.EditMode
             Assert.IsTrue(mgr.TryDeserializeEnvelope(raw, out var restored, out _));
             Assert.AreEqual(1990, restored.Year);
 
-            string tampered = raw.Replace("340.0", "999999.0");
+            string tampered = raw.Replace("\"Year\": 1990", "\"Year\": 2099");
             Assert.IsFalse(mgr.TryDeserializeEnvelope(tampered, out _, out var err));
             Assert.IsNotNull(err);
         }
