@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "startYear": 1990,
+  "startMonth": 1,
+  "playerNationId": "vn",
+  "defaultLanguage": "vi",
+  "currencies": ["USD", "VND"],
+  "nations": [
+    { "id": "vn", "code": "VNM", "nameVi": "Việt Nam", "nameEn": "Vietnam", "capital": "Hà Nội", "isPlayer": true, "treasuryMUsd": 340, "debtMUsd": 420, "gdpMUsd": 12800, "inflationPct": 13.8, "strategy": "Agricultural", "provinces": 6 },
+    { "id": "cn", "code": "CHN", "nameVi": "Trung Quốc", "nameEn": "China", "capital": "Bắc Kinh", "isPlayer": false, "treasuryMUsd": 3800, "debtMUsd": 2400, "gdpMUsd": 360000, "inflationPct": 5.5, "strategy": "Industrial", "provinces": 7 },
+    { "id": "jp", "code": "JPN", "nameVi": "Nhật Bản", "nameEn": "Japan", "capital": "Tokyo", "isPlayer": false, "treasuryMUsd": 9500, "debtMUsd": 6500, "gdpMUsd": 980000, "inflationPct": 2.8, "strategy": "Tech", "provinces": 5 },
+    { "id": "kr", "code": "KOR", "nameVi": "Hàn Quốc", "nameEn": "South Korea", "capital": "Seoul", "isPlayer": false, "treasuryMUsd": 2900, "debtMUsd": 1900, "gdpMUsd": 270000, "inflationPct": 6.4, "strategy": "Tech", "provinces": 4 },
+    { "id": "th", "code": "THA", "nameVi": "Thái Lan", "nameEn": "Thailand", "capital": "Bangkok", "isPlayer": false, "treasuryMUsd": 1450, "debtMUsd": 920, "gdpMUsd": 88000, "inflationPct": 5.9, "strategy": "Trade", "provinces": 5 },
+    { "id": "id", "code": "IDN", "nameVi": "Indonesia", "nameEn": "Indonesia", "capital": "Jakarta", "isPlayer": false, "treasuryMUsd": 1850, "debtMUsd": 1600, "gdpMUsd": 122000, "inflationPct": 7.8, "strategy": "Resource", "provinces": 5 },
+    { "id": "sg", "code": "SGP", "nameVi": "Singapore", "nameEn": "Singapore", "capital": "Singapore", "isPlayer": false, "treasuryMUsd": 2400, "debtMUsd": 300, "gdpMUsd": 46000, "inflationPct": 3.1, "strategy": "Trade", "provinces": 2 },
+    { "id": "in", "code": "IND", "nameVi": "Ấn Độ", "nameEn": "India", "capital": "New Delhi", "isPlayer": false, "treasuryMUsd": 2600, "debtMUsd": 3100, "gdpMUsd": 325000, "inflationPct": 9.2, "strategy": "Agricultural", "provinces": 5 },
+    { "id": "us", "code": "USA", "nameVi": "Hoa Kỳ", "nameEn": "United States", "capital": "Washington D.C.", "isPlayer": false, "treasuryMUsd": 14500, "debtMUsd": 11200, "gdpMUsd": 1580000, "inflationPct": 4.1, "strategy": "Tech", "provinces": 6 },
+    { "id": "au", "code": "AUS", "nameVi": "Úc", "nameEn": "Australia", "capital": "Sydney", "isPlayer": false, "treasuryMUsd": 3200, "debtMUsd": 1400, "gdpMUsd": 312000, "inflationPct": 4.6, "strategy": "Resource", "provinces": 5 }
+  ],
+  "vietnamStarterProvinces": [
+    { "id": "vn_hanoi", "nameVi": "Hà Nội & ĐB Sông Hồng", "terrain": "delta", "popK": 13800, "crops": ["Rice", "Vegetables", "Livestock"], "mines": ["Limestone", "Iron"] },
+    { "id": "vn_haiphong", "nameVi": "Hải Phòng – Quảng Ninh", "terrain": "coastal", "popK": 6900, "crops": ["Rice", "Aquaculture"], "mines": ["Coal", "Iron", "Limestone"] },
+    { "id": "vn_danang", "nameVi": "Đà Nẵng & Duyên hải Miền Trung", "terrain": "coastal", "popK": 10200, "crops": ["Rice", "Aquaculture", "Corn"], "mines": ["Gold", "Timber", "Copper"] },
+    { "id": "vn_taynguyen", "nameVi": "Buôn Ma Thuột & Tây Nguyên", "terrain": "highland", "popK": 4200, "crops": ["Coffee", "Rubber", "Corn"], "mines": ["Bauxite", "Timber"] },
+    { "id": "vn_hcm", "nameVi": "TP. Hồ Chí Minh & Đông Nam Bộ", "terrain": "urban", "popK": 13600, "crops": ["Rubber", "Fruits", "Vegetables"], "mines": ["Oil", "Gas"] },
+    { "id": "vn_cantho", "nameVi": "Cần Thơ & ĐB Sông Cửu Long", "terrain": "delta", "popK": 17300, "crops": ["Rice", "Aquaculture", "Fruits"], "mines": ["Gas"] }
+  ]
+}

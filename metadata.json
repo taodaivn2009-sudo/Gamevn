@@ -1,0 +1,6 @@
+{
+  "name": "RISE OF NATIONS — Việt Nam 1990",
+  "description": "Trò chơi mô phỏng quản lý quốc gia và chiến lược kinh tế khởi đầu tại Việt Nam thời kỳ Đổi Mới 1990 với bản đồ vệ tinh 2D, mô hình tỉnh 3D low-poly, chuỗi cung ứng thực tế, 10 quốc gia, 50 tỉnh và bộ dự án Unity 6 LTS + GitHub Actions Android APK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

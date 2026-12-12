@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 1
+  m_FogColor: {r: 0.047, g: 0.09, b: 0.16, a: 1}
+  m_AmbientSkyColor: {r: 0.26, g: 0.32, b: 0.42, a: 1}
+--- !u!1 &200001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 200002}
+  - component: {fileID: 200003}
+  m_Name: World Camera
+  m_TagString: MainCamera
+  m_IsActive: 1
+--- !u!4 &200002
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 200001}
+  m_LocalRotation: {x: 0.34, y: 0, z: 0, w: 0.94}
+  m_LocalPosition: {x: 0, y: 22, z: -26}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+--- !u!20 &200003
+Camera:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 200001}
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.043, g: 0.071, b: 0.125, a: 1}
+  field of view: 45
+  near clip plane: 0.5
+  far clip plane: 500
+--- !u!1 &200010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_Component:
+  - component: {fileID: 200011}
+  - component: {fileID: 200012}
+  m_Name: Sun Directional Light
+  m_IsActive: 1
+--- !u!4 &200011
+Transform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 200010}
+  m_LocalRotation: {x: 0.41, y: -0.23, z: 0.11, w: 0.87}
+  m_LocalPosition: {x: 0, y: 30, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+--- !u!108 &200012
+Light:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 200010}
+  m_Type: 1
+  m_Color: {r: 1, g: 0.95, b: 0.85, a: 1}
+  m_Intensity: 1.5
